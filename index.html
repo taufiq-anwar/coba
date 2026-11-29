@@ -1,0 +1,3179 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT ASAS 1 — Pendidikan Pancasila Kelas 6</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-accent-soft: #eff6ff;
+      --bg-success-soft: #ecfdf5;
+      --bg-warning-soft: #fffbeb;
+      --bg-danger-soft: #fef2f2;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-contrast: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #131c31;
+      --bg-subtle: #19243d;
+      --bg-accent-soft: #172a4f;
+      --bg-success-soft: #063729;
+      --bg-warning-soft: #3d2807;
+      --bg-danger-soft: #3f1116;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #26334d;
+      --border-strong: #374869;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-contrast: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f87171;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: calc(16px * var(--font-scale));
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Compact Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-info {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-box {
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-box.warning {
+      background: var(--bg-warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .timer-box.danger {
+      background: var(--bg-danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .icon-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+    }
+
+    /* Layout Containers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 96px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Welcome / Identity Screen */
+    .welcome-card {
+      max-width: 680px;
+      margin: 16px auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+    }
+
+    .welcome-header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .chip-tag {
+      display: inline-block;
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .welcome-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .info-stat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .info-stat .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .info-stat .val {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .rules-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .rules-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .rules-box li {
+      margin-bottom: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .ai-optional-details {
+      margin-top: 16px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .ai-optional-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .btn-warning {
+      background: var(--bg-warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .btn-warning.active {
+      background: var(--warning);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Exam Workspace Grid */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      max-width: 800px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .q-number-circle {
+      background: var(--primary);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .q-type-pill {
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Reading Passage Box for BS 21-25 */
+    .stimulus-passage {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .stimulus-passage h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .stimulus-passage p {
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      text-align: justify;
+    }
+
+    .stimulus-passage p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* SVG Illustration Box */
+    .stimulus-svg-wrap {
+      background: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .stimulus-svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      max-height: 220px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .stimulus-caption {
+      font-size: 0.82rem;
+      color: #475569;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      line-height: 1.68;
+    }
+
+    .q-instruction {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Option Cards (PG, BS, PGK) */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: var(--bg-subtle);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      margin-top: 1px;
+    }
+
+    .option-item.selected .opt-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .opt-checkbox {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      background: var(--bg-surface);
+      color: transparent;
+      margin-top: 2px;
+    }
+
+    .option-item.selected .opt-checkbox {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .opt-label {
+      flex: 1;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    /* Benar-Salah Grid */
+    .bs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .bs-btn {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      transition: all 0.14s ease;
+    }
+
+    .bs-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-subtle);
+    }
+
+    .bs-btn.selected {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    /* Menjodohkan Box */
+    .matching-ref-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .matching-ref-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .matching-ref-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .matching-ref-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* Isian & Uraian Inputs */
+    .isian-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .isian-input:focus, .uraian-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .uraian-textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 1rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .char-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    /* Question Footer Navigation */
+    .q-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card {
+      position: sticky;
+      top: 76px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-header h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .progress-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .legend-dot.ans { background: var(--success); border-color: var(--success); }
+    .legend-dot.flag { background: var(--warning); border-color: var(--warning); }
+    .legend-dot.cur { border: 2px solid var(--primary); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 16px;
+    }
+
+    .nav-num-btn {
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .nav-num-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-num-btn.answered {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .nav-num-btn.flagged {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff;
+    }
+
+    .nav-num-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* Mobile Bottom Bar & Drawer */
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    /* Alert Banner */
+    .security-banner {
+      background: var(--bg-warning-soft);
+      border: 1px solid var(--warning);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Result Screen */
+    .result-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .score-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .score-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .score-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: var(--bg-accent-soft);
+      border: 5px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .score-circle .num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle .lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .sum-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .sum-box .s-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sum-box .s-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .status-correct { background: var(--bg-success-soft); color: var(--success); }
+    .status-wrong { background: var(--bg-danger-soft); color: var(--danger); }
+    .status-review { background: var(--bg-warning-soft); color: var(--warning); }
+
+    .criteria-list {
+      list-style: none;
+      margin: 8px 0;
+      padding: 0;
+      font-size: 0.86rem;
+    }
+
+    .criteria-list li {
+      padding: 4px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .rubric-box {
+      margin-top: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .teacher-score-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .t-score-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .t-score-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-card {
+        display: none;
+      }
+
+      .sidebar-card.mobile-open {
+        display: block;
+        position: fixed;
+        inset: auto 12px 74px 12px;
+        top: auto;
+        z-index: 50;
+        max-height: 75vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-md);
+      }
+
+      .mobile-bottom-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border-color);
+        padding: 10px 14px;
+        gap: 8px;
+        justify-content: space-between;
+      }
+
+      .mobile-bottom-bar .btn {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 0.86rem;
+      }
+    }
+
+    @media print {
+      .topbar, .mobile-bottom-bar, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .review-card, .score-hero {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Compact Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">ASAS 1</span>
+        <div>
+          <div class="brand-title">Pendidikan Pancasila — Kelas 6</div>
+          <div class="brand-sub">Kurikulum Merdeka • Fase C • 50 Butir Soal</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="studentBadge" class="pill-info hidden"></div>
+        <div id="timerDisplay" class="timer-box hidden" title="Sisa Waktu Ujian">⏱ 90:00</div>
+        <button type="button" class="icon-btn" id="btnFontDown" title="Perkecil Teks">A-</button>
+        <button type="button" class="icon-btn" id="btnFontUp" title="Perbesar Teks">A+</button>
+        <button type="button" class="icon-btn" id="btnFullscreen" title="Layar Penuh">⛶ Layar Penuh</button>
+        <button type="button" class="icon-btn" id="btnTheme" title="Ganti Mode Terang/Gelap">🌙 Mode Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Security / Tab Alert -->
+    <div id="securityBanner" class="security-banner hidden">
+      <span id="securityMsg">Perhatian: Tetap berada di halaman ujian selama ASAS berlangsung.</span>
+      <button type="button" class="icon-btn" onclick="document.getElementById('securityBanner').classList.add('hidden')">Tutup</button>
+    </div>
+
+    <!-- SCREEN 1: IDENTITY & START -->
+    <section id="screenWelcome" class="welcome-card">
+      <div class="welcome-header">
+        <span class="chip-tag">ASESMEN SUMATIF AKHIR SEMESTER 1</span>
+        <h1>Pendidikan Pancasila Kelas VI</h1>
+        <p>Silakan isi identitas diri dengan benar sebelum memulai pengerjaan soal.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-stat">
+          <span class="label">Jumlah Soal</span>
+          <span class="val">50 Butir Soal</span>
+        </div>
+        <div class="info-stat">
+          <span class="label">Durasi Waktu</span>
+          <span class="val">90 Menit</span>
+        </div>
+        <div class="info-stat">
+          <span class="label">Bentuk Soal</span>
+          <span class="val">6 Variasi Bentuk</span>
+        </div>
+        <div class="info-stat">
+          <span class="label">Skor Maksimal</span>
+          <span class="val">100 Poin</span>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <strong>Petunjuk Pengerjaan & Sistem Koreksi Otomatis:</strong>
+        <ul>
+          <li><strong>No. 1–20 (Pilihan Ganda):</strong> Pilih satu jawaban paling tepat (1 poin/soal).</li>
+          <li><strong>No. 21–25 (Benar–Salah):</strong> Bacalah teks dengan saksama, lalu tentukan apakah pernyataan <em>Benar</em> atau <em>Salah</em> (2 poin/soal).</li>
+          <li><strong>No. 26–30 (Menjodohkan):</strong> Pasangkan setiap pernyataan dengan pilihan jawaban yang sesuai (2 poin/soal).</li>
+          <li><strong>No. 31–35 (Pilihan Ganda Kompleks):</strong> Beri tanda centang (✓) pada <strong>semua jawaban yang benar</strong> (lebih dari satu). Skor penuh (3 poin) diberikan jika seluruh opsi benar tercentang tepat tanpa opsi salah.</li>
+          <li><strong>No. 36–45 (Isian Singkat):</strong> Ketik jawaban singkat dan jelas pada kolom yang tersedia (2,5 poin/soal).</li>
+          <li><strong>No. 46–50 (Uraian):</strong> Tuliskan penjelasan lengkap sesuai pertanyaan. Seluruh jawaban langsung dikoreksi otomatis berdasarkan rubrik 0–4 saat dikirim (maks. 4 poin/soal).</li>
+        </ul>
+      </div>
+
+      <form id="startForm">
+        <div class="form-group">
+          <label for="inputNama">Nama Lengkap Siswa <span style="color: var(--danger);">*</span></label>
+          <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Rizky Pratama" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="inputKelas">Kelas <span style="color: var(--danger);">*</span></label>
+          <input type="text" id="inputKelas" class="form-control" placeholder="Contoh: 6A" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="font-size: 1.05rem;">
+          Mulai Mengerjakan Ujian ▶
+        </button>
+
+        <details class="ai-optional-details">
+          <summary>⚙️ Pengaturan Opsional API AI Uraian (Khusus Guru/Proktor)</summary>
+          <p style="margin-top: 8px; line-height: 1.5;">
+            Secara bawaan, CBT sudah mengoreksi otomatis seluruh 50 soal secara <em>offline</em> menggunakan mesin rubrik cerdas. Jika ingin menambahkan evaluasi AI eksternal khusus sesi ini, masukkan endpoint kompatibel OpenAI dan API key rahasia (hanya disimpan sementara di memori sesi browser, tidak pernah tersimpan di file HTML).
+          </p>
+          <div style="margin-top: 10px; display: grid; gap: 8px;">
+            <input type="url" id="aiEndpointInput" class="form-control" placeholder="Endpoint URL (opsional, contoh: https://api.openai.com/v1/chat/completions)" />
+            <input type="text" id="aiModelInput" class="form-control" placeholder="Nama Model (opsional, contoh: gpt-4o-mini)" />
+            <input type="password" id="aiKeyInput" class="form-control" placeholder="API Key Rahasia (opsional — tidak disimpan permanen)" autocomplete="off" />
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: EXAM WORKSPACE -->
+    <section id="screenExam" class="exam-layout hidden">
+      <div class="question-card">
+        <div class="q-meta">
+          <div class="q-number-badge">
+            <span class="q-number-circle" id="qNumCircle">1</span>
+            <span id="qNumTitle">Soal Nomor 1 dari 50</span>
+          </div>
+          <span class="q-type-pill" id="qTypeBadge">Pilihan Ganda</span>
+        </div>
+
+        <div id="qStimulusArea"></div>
+        <div id="qText" class="q-text"></div>
+        <div id="qAnswerArea"></div>
+
+        <div class="q-footer-nav">
+          <button type="button" class="btn btn-secondary" id="btnPrev">← Sebelumnya</button>
+          <button type="button" class="btn btn-warning" id="btnFlag">⚑ Tandai Ragu-Ragu</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Berikutnya →</button>
+        </div>
+      </div>
+
+      <aside class="sidebar-card" id="sidebarPanel">
+        <div class="sidebar-header">
+          <h2>Navigasi Soal</h2>
+          <span class="progress-text" id="progressText">0 / 50 Terjawab</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot ans"></span> Dijawab</span>
+          <span class="legend-item"><span class="legend-dot flag"></span> Ragu</span>
+          <span class="legend-item"><span class="legend-dot"></span> Kosong</span>
+        </div>
+
+        <div class="nav-grid" id="navGrid"></div>
+
+        <button type="button" class="btn btn-success btn-block" id="btnFinishExam">
+          ✓ Selesai & Kumpulkan
+        </button>
+      </aside>
+    </section>
+
+    <!-- SCREEN 3: RESULT & REVIEW -->
+    <section id="screenResult" class="result-wrap hidden">
+      <div class="score-hero">
+        <div class="score-top">
+          <div>
+            <span class="chip-tag">HASIL KOREKSI OTOMATIS ASAS 1 PANCASILA</span>
+            <h2 id="resStudentName" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 4px;">-</h2>
+            <p id="resStudentMeta" style="color: var(--text-secondary); font-size: 0.95rem;">-</p>
+          </div>
+          <div class="score-circle">
+            <span class="num" id="resTotalScore">0</span>
+            <span class="lbl">NILAI AKHIR</span>
+          </div>
+        </div>
+
+        <div class="summary-cards">
+          <div class="sum-box">
+            <div class="s-lbl">Skor Objektif (No. 1–45)</div>
+            <div class="s-val" id="resObjScore" style="color: var(--primary);">0 / 80</div>
+          </div>
+          <div class="sum-box">
+            <div class="s-lbl">Skor Uraian (No. 46–50)</div>
+            <div class="s-val" id="resEssayScore" style="color: var(--success);">0 / 20</div>
+          </div>
+          <div class="sum-box">
+            <div class="s-lbl">Objektif Benar / Salah</div>
+            <div class="s-val" id="resCorrectWrong">0 Benar • 0 Salah</div>
+          </div>
+          <div class="sum-box">
+            <div class="s-lbl">Status Penilaian</div>
+            <div class="s-val" id="resGradingStatus" style="color: var(--success); font-size: 0.96rem;">50/50 Terkoreksi Otomatis</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;" class="no-print">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Cetak / Simpan PDF Hasil</button>
+          <button type="button" class="btn btn-secondary" id="btnResetExam">↺ Ujian Baru (Reset)</button>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Rincian Hasil Koreksi, Kunci & Rubrik Uraian</h3>
+      <div id="reviewContainer"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bottom-bar hidden" id="mobileBottomBar">
+    <button type="button" class="btn btn-secondary" id="mobPrev">← Seb</button>
+    <button type="button" class="btn btn-secondary" id="mobDrawer">☰ Daftar (0/50)</button>
+    <button type="button" class="btn btn-primary" id="mobNext">Ber →</button>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-card">
+      <h3>Kumpulkan & Koreksi Jawaban?</h3>
+      <p id="confirmModalText">Pastikan seluruh jawaban telah diperiksa kembali sebelum dikirim.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnCancelSubmit">Periksa Lagi</button>
+        <button type="button" class="btn btn-success" id="btnConfirmSubmit">Ya, Kumpulkan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL LENGKAP (50 INDIKATOR SESUAI KISI-KISI ASAS 1 PANCASILA KELAS 6)
+    // =========================================================================
+
+    const SVG_GOTONG_ROYONG = `
+      <div class="stimulus-svg-wrap">
+        <svg viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi siswa bergotong royong membersihkan halaman sekolah">
+          <rect width="460" height="190" rx="12" fill="#e0f2fe"/>
+          <rect y="132" width="460" height="58" fill="#86efac"/>
+          <circle cx="405" cy="36" r="20" fill="#fde047"/>
+          <rect x="26" y="54" width="130" height="78" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <polygon points="18,54 91,20 164,54" fill="#ef4444"/>
+          <rect x="76" y="88" width="30" height="44" fill="#92400e"/>
+          <rect x="40" y="72" width="24" height="22" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+          <rect x="118" y="72" width="24" height="22" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+          <circle cx="215" cy="84" r="14" fill="#fed7aa"/>
+          <path d="M201 80 Q215 64 229 80" fill="#1e293b"/>
+          <rect x="203" y="99" width="24" height="32" rx="6" fill="#2563eb"/>
+          <line x1="227" y1="106" x2="248" y2="144" stroke="#92400e" stroke-width="3"/>
+          <polygon points="241,142 256,142 260,154 237,154" fill="#f59e0b"/>
+          <circle cx="295" cy="86" r="14" fill="#fde68a"/>
+          <path d="M281 82 Q295 66 309 82" fill="#334155"/>
+          <rect x="283" y="101" width="24" height="31" rx="6" fill="#dc2626"/>
+          <rect x="326" y="114" width="24" height="32" rx="3" fill="#16a34a"/>
+          <rect x="323" y="109" width="30" height="6" rx="2" fill="#15803d"/>
+          <circle cx="390" cy="86" r="14" fill="#fed7aa"/>
+          <path d="M376 84 Q390 66 404 84" fill="#0f172a"/>
+          <rect x="378" y="101" width="24" height="31" rx="6" fill="#7c3aed"/>
+          <circle cx="425" cy="136" r="10" fill="#22c55e"/>
+          <rect x="422" y="138" width="6" height="10" fill="#78350f"/>
+        </svg>
+        <div class="stimulus-caption">Ilustrasi: Siswa-siswi bekerja sama membersihkan halaman sekolah tanpa membedakan asal daerah.</div>
+      </div>
+    `;
+
+    const SVG_BERDOA_BERSAMA = `
+      <div class="stimulus-svg-wrap">
+        <svg viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi siswa berdoa bersama sebelum pelajaran dimulai">
+          <rect width="460" height="185" rx="12" fill="#fef9c3"/>
+          <rect x="130" y="18" width="200" height="68" rx="6" fill="#166534" stroke="#92400e" stroke-width="4"/>
+          <text x="230" y="57" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">BERDOA SEBELUM BELAJAR</text>
+          <rect y="140" width="460" height="45" fill="#cbd5e1"/>
+          <circle cx="155" cy="102" r="15" fill="#fed7aa"/>
+          <path d="M140 99 Q155 82 170 99" fill="#1e293b"/>
+          <rect x="141" y="118" width="28" height="34" rx="7" fill="#2563eb"/>
+          <path d="M148 128 L155 120 L162 128" fill="none" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="230" cy="102" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="230" cy="103" r="11" fill="#fde68a"/>
+          <rect x="215" y="118" width="30" height="34" rx="7" fill="#0d9488"/>
+          <path d="M222 128 L230 120 L238 128" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="305" cy="102" r="15" fill="#fed7aa"/>
+          <path d="M290 99 Q305 82 320 99" fill="#334155"/>
+          <rect x="291" y="118" width="28" height="34" rx="7" fill="#ea580c"/>
+          <path d="M298 128 L305 120 L312 128" fill="none" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="stimulus-caption">Ilustrasi: Para siswa berdoa dengan khusyuk sesuai keyakinan masing-masing sebelum belajar.</div>
+      </div>
+    `;
+
+    const SVG_NORMA_KESOPANAN = `
+      <div class="stimulus-svg-wrap">
+        <svg viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi anak berpamitan dan mencium tangan orang tua dengan santun">
+          <rect width="460" height="185" rx="12" fill="#f0fdf4"/>
+          <rect y="142" width="460" height="43" fill="#bbf7d0"/>
+          <rect x="65" y="34" width="70" height="108" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+          <circle cx="124" cy="92" r="4" fill="#b45309"/>
+          <circle cx="205" cy="70" r="16" fill="#fed7aa"/>
+          <path d="M189 67 Q205 48 221 67" fill="#334155"/>
+          <rect x="188" y="88" width="34" height="54" rx="8" fill="#0284c7"/>
+          <circle cx="268" cy="92" r="14" fill="#fde68a"/>
+          <path d="M254 88 Q268 72 282 88" fill="#1e293b"/>
+          <rect x="255" y="107" width="26" height="35" rx="7" fill="#dc2626"/>
+          <line x1="222" y1="104" x2="245" y2="112" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+          <line x1="256" y1="115" x2="244" y2="112" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+          <rect x="279" y="108" width="10" height="22" rx="3" fill="#1d4ed8"/>
+        </svg>
+        <div class="stimulus-caption">Ilustrasi: Seorang siswa berpamitan dan mencium tangan orang tua dengan santun sebelum berangkat ke sekolah.</div>
+      </div>
+    `;
+
+    const TEKS_BACAAN_BS = `
+      <div class="stimulus-passage">
+        <h3>Bacalah teks berikut untuk menjawab soal nomor 21–25!</h3>
+        <p><strong>Harmoni dan Kepedulian di SD Nusantara</strong></p>
+        <p>Setiap hari Sabtu pagi, siswa kelas VI SD Nusantara melaksanakan kegiatan <em>Sabtu Bersih dan Peduli</em>. Sebelum kegiatan dimulai, ketua kelas memimpin doa bersama sesuai agama dan kepercayaan masing-masing. Setelah itu, seluruh siswa bermusyawarah selama sepuluh menit untuk membagi tugas membersihkan taman, perpustakaan, dan selokan sekolah secara adil tanpa membedakan asal suku maupun latar belakang keluarga.</p>
+        <p>Selain membersihkan lingkungan sekolah, para siswa juga mengumpulkan buku bacaan layak pakai dan alat tulis melalui kotak <em>Peduli Sahabat</em>. Hasil sumbangan tersebut disalurkan secara merata kepada anak-anak di panti asuhan sekitar sekolah. Seluruh siswa mengikuti kegiatan dengan gembira sehingga lingkungan sekolah menjadi bersih, rukun, dan nyaman untuk belajar.</p>
+      </div>
+    `;
+
+    const MATCHING_OPTIONS = [
+      { key: "A", text: "Norma Agama" },
+      { key: "B", text: "Kewajiban" },
+      { key: "C", text: "Norma Kesusilaan" },
+      { key: "D", text: "Norma Hukum" },
+      { key: "E", text: "Hak Anak" },
+      { key: "F", text: "Norma Kesopanan" }
+    ];
+
+    const QUESTIONS = [
+      // ==================== 1 - 20: PILIHAN GANDA ====================
+      {
+        id: 1,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menentukan arti dari pernyataan tentang keterkaitan Pancasila antara sila yang satu dengan yang lain.",
+        level: "C2",
+        points: 1,
+        text: "Kelima sila dalam Pancasila merupakan satu kesatuan yang bulat dan utuh. Arti dari pernyataan tersebut adalah ....",
+        options: [
+          "setiap sila berdiri sendiri dan dapat diamalkan secara terpisah sesuai keinginan",
+          "sila yang satu saling menjiwai dan dijiwai oleh sila yang lain sehingga tidak dapat dipisahkan",
+          "sila pertama dan kedua memiliki kedudukan paling penting dibandingkan sila lainnya",
+          "masyarakat cukup memilih satu sila saja untuk diterapkan dalam kehidupan sehari-hari"
+        ],
+        answer: 1,
+        explanation: "Kelima sila Pancasila bersifat utuh dan saling berkaitan; sila pertama menjiwai sila kedua sampai kelima, sehingga tidak dapat dipisah-pisahkan."
+      },
+      {
+        id: 2,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menganalisis keterkaitan/hubungan antar sila berdasarkan ilustrasi cerita.",
+        level: "C4",
+        points: 1,
+        text: "Bima selalu rajin beribadah sesuai ajaran agamanya. Keyakinan tersebut mendorong Bima untuk menyayangi sesama manusia dengan cara membantu korban banjir tanpa membeda-bedakan suku maupun agama mereka. Ilustrasi tersebut menunjukkan keterkaitan antara ....",
+        options: [
+          "sila pertama dengan sila keempat",
+          "sila kedua dengan sila kelima",
+          "sila pertama dengan sila kedua dan ketiga",
+          "sila ketiga dengan sila keempat"
+        ],
+        answer: 2,
+        explanation: "Rajin beribadah mencerminkan sila ke-1, membantu sesama mencerminkan sila ke-2, dan tidak membeda-bedakan suku/agama menjaga persatuan sesuai sila ke-3."
+      },
+      {
+        id: 3,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menentukan wujud pengamalan salah satu sila pada Pancasila berdasarkan gambar.",
+        level: "C3",
+        points: 1,
+        stimulus: SVG_GOTONG_ROYONG,
+        text: "Perhatikan gambar di atas! Kegiatan yang dilakukan para siswa pada gambar merupakan wujud pengamalan Pancasila, khususnya sila yang berbunyi ....",
+        options: [
+          "Ketuhanan Yang Maha Esa",
+          "Kemanusiaan yang Adil dan Beradab",
+          "Persatuan Indonesia",
+          "Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+        ],
+        answer: 2,
+        explanation: "Gotong royong dan kerja bakti membersihkan lingkungan secara bersama-sama mempererat kebersamaan serta mencerminkan sila ke-3, Persatuan Indonesia."
+      },
+      {
+        id: 4,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menentukan wujud pengamalan salah satu sila pada Pancasila berdasarkan ilustrasi cerita.",
+        level: "C3",
+        points: 1,
+        text: "Sebagai ketua kelompok prakarya, Nabila membagi tugas kepada semua anggota secara merata sesuai kemampuan masing-masing dan tidak pilih kasih kepada sahabat dekatnya saja. Sikap Nabila merupakan wujud pengamalan sila ke-....",
+        options: [
+          "dua",
+          "tiga",
+          "empat",
+          "lima"
+        ],
+        answer: 3,
+        explanation: "Bersikap adil dan tidak pilih kasih dalam membagi tugas kelompok merupakan wujud pengamalan sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia)."
+      },
+      {
+        id: 5,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menganalisis penerapan nilai Pancasila berdasarkan cerita tentang penerapan nilai-nilai luhur Pancasila dalam program atau kebiasaan pribadi di lingkungan sekolah.",
+        level: "C4",
+        points: 1,
+        text: "SD Harapan Bangsa memiliki program <em>Jumat Berbagi</em>, yaitu kebiasaan siswa menyisihkan sebagian uang saku secara sukarela untuk membantu teman sekolah yang sedang dirawat di rumah sakit. Nilai luhur Pancasila yang diterapkan dalam program sekolah tersebut adalah ....",
+        options: [
+          "nilai kemanusiaan berupa kepedulian dan empati terhadap sesama yang mengalami kesusahan",
+          "nilai ketuhanan berupa kewajiban melaksanakan ibadah bersama di tempat ibadah",
+          "nilai kerakyatan berupa pemilihan ketua kelas melalui pemungutan suara",
+          "nilai persatuan berupa perlombaan kesenian antarkelas setiap akhir semester"
+        ],
+        answer: 0,
+        explanation: "Menyisihkan uang saku untuk menolong teman yang sakit mencerminkan nilai kemanusiaan (sila ke-2), yaitu peduli dan berempati kepada sesama."
+      },
+      {
+        id: 6,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menentukan sikap yang baik dalam menjaga keragaman Indonesia.",
+        level: "C3",
+        points: 1,
+        text: "Indonesia memiliki keragaman suku, bahasa daerah, tarian, dan agama. Sikap terbaik yang harus ditunjukkan siswa kelas VI untuk menjaga keragaman tersebut adalah ....",
+        options: [
+          "menganggap budaya daerah sendiri paling unggul dibandingkan daerah lain",
+          "menghormati dan mengapresiasi pertunjukan budaya dari daerah lain dengan bangga",
+          "hanya mau berteman dengan siswa yang berasal dari suku yang sama",
+          "menghindari kegiatan pentas seni daerah karena dianggap ketinggalan zaman"
+        ],
+        answer: 1,
+        explanation: "Menghormati, menghargai, dan bangga terhadap keberagaman budaya daerah lain merupakan sikap positif menjaga kerukunan bangsa."
+      },
+      {
+        id: 7,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menentukan sikap yang mencerminkan pengamalan Pancasila sebagai pemersatu bangsa.",
+        level: "C3",
+        points: 1,
+        text: "Perilaku di lingkungan sekolah yang mencerminkan pengamalan Pancasila sebagai pemersatu bangsa adalah ....",
+        options: [
+          "membentuk kelompok bermain khusus berdasarkan asal daerah yang sama",
+          "mengejek logat bicara teman yang baru pindah dari provinsi lain",
+          "menolak bekerja sama dengan teman yang berbeda keyakinan saat tugas kelompok",
+          "menggunakan bahasa Indonesia yang santun saat berdiskusi dengan teman dari berbagai daerah"
+        ],
+        answer: 3,
+        explanation: "Menggunakan bahasa Indonesia sebagai bahasa persatuan saat berkomunikasi lintas daerah mempererat persaudaraan dan mencerminkan Pancasila sebagai pemersatu bangsa."
+      },
+      {
+        id: 8,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menjelaskan fungsi utama Pancasila sebagai pandangan hidup bangsa.",
+        level: "C2",
+        points: 1,
+        text: "Fungsi utama Pancasila sebagai pandangan hidup bangsa Indonesia adalah ....",
+        options: [
+          "menjadi pedoman dan petunjuk arah bagi rakyat Indonesia dalam bersikap dan bertingkah laku sehari-hari",
+          "menggantikan seluruh peraturan adat istiadat yang berlaku di setiap daerah di Indonesia",
+          "menjadi alat untuk membatasi kebebasan beragama setiap warga negara",
+          "menyeragamkan seluruh bahasa daerah menjadi satu bahasa tunggal di rumah"
+        ],
+        answer: 0,
+        explanation: "Sebagai pandangan hidup bangsa, Pancasila berfungsi sebagai pedoman atau pegangan dalam berpikir, bersikap, dan bertingkah laku dalam kehidupan sehari-hari."
+      },
+      {
+        id: 9,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menentukan sikap yang sesuai dengan pengamalan Pancasila berdasarkan ilustrasi singkat tentang ajakan mengamalkan Pancasila melalui karya.",
+        level: "C3",
+        points: 1,
+        text: "OSIS dan guru mengajak seluruh siswa mengamalkan nilai-nilai Pancasila melalui karya kreatif pada peringatan Hari Sumpah Pemuda. Sikap yang paling sesuai dengan ajakan tersebut adalah ....",
+        options: [
+          "menyalin karya milik teman dari internet tanpa menyebutkan sumbernya",
+          "menolak ikut serta karena merasa tidak memiliki bakat menggambar",
+          "membuat poster bertema kerukunan antarumat beragama dan menghargai karya teman lain",
+          "mengkritik hasil karya teman dengan kata-kata yang merendahkan"
+        ],
+        answer: 2,
+        explanation: "Berkarya secara jujur dengan tema kerukunan dan menghargai karya orang lain merupakan wujud nyata pengamalan Pancasila melalui karya."
+      },
+      {
+        id: 10,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Memberikan contoh penerapan Pancasila sebagai ideologi negara dalam kehidupan sehari-hari.",
+        level: "C3",
+        points: 1,
+        text: "Contoh perilaku sehari-hari yang mencerminkan penerapan Pancasila sebagai ideologi negara adalah ....",
+        options: [
+          "mengutamakan pembelian barang impor karena dianggap lebih bergengsi",
+          "bangga menggunakan produk buatan dalam negeri dan menaati aturan demi kemajuan bangsa",
+          "menyebarkan berita yang belum jelas kebenarannya di media sosial",
+          "memaksakan kehendak pribadi kepada teman agar selalu diikuti"
+        ],
+        answer: 1,
+        explanation: "Pancasila sebagai ideologi negara memuat cita-cita bersama bangsa; mencintai produk dalam negeri dan menaati aturan merupakan wujud nyata mendukung cita-cita kemajuan bangsa."
+      },
+      {
+        id: 11,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Mengidentifikasi jenis norma yang berlaku di masyarakat.",
+        level: "C2",
+        points: 1,
+        text: "Aturan hidup yang bersumber dari suara hati nurani manusia sehingga mendorong seseorang berbuat jujur dan merasa bersalah apabila berbohong termasuk jenis norma ....",
+        options: [
+          "agama",
+          "hukum",
+          "kesopanan",
+          "kesusilaan"
+        ],
+        answer: 3,
+        explanation: "Norma kesusilaan bersumber dari hati nurani manusia untuk membedakan perbuatan baik dan buruk."
+      },
+      {
+        id: 12,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Mengidentifikasi contoh dari norma hukum.",
+        level: "C2",
+        points: 1,
+        text: "Perhatikan pernyataan berikut:\n(1) Menggunakan helm berstandar SNI saat membonceng sepeda motor.\n(2) Mengucapkan permisi ketika berjalan melewati orang yang lebih tua.\n(3) Membayar pajak kendaraan bermotor tepat waktu.\n(4) Melaksanakan ibadah sesuai ajaran agama masing-masing.\n\nContoh penerapan norma hukum ditunjukkan oleh nomor ....",
+        options: [
+          "(1) dan (3)",
+          "(1) dan (2)",
+          "(2) dan (4)",
+          "(3) dan (4)"
+        ],
+        answer: 0,
+        explanation: "Memakai helm SNI dan membayar pajak diatur oleh peraturan perundang-undangan negara yang bersifat memaksa sehingga termasuk norma hukum."
+      },
+      {
+        id: 13,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menjelaskan pengertian norma, hak, dan kewajiban.",
+        level: "C2",
+        points: 1,
+        text: "Pernyataan yang paling tepat mengenai hubungan dan pengertian norma, hak, serta kewajiban adalah ....",
+        options: [
+          "hak harus dituntut terlebih dahulu sebelum melaksanakan kewajiban dan norma",
+          "norma adalah hadiah dari pemerintah bagi warga yang tidak pernah melanggar aturan",
+          "norma adalah aturan pengatur perilaku, hak adalah sesuatu yang layak diterima, dan kewajiban adalah tugas yang harus dilaksanakan",
+          "kewajiban hanya berlaku bagi orang dewasa sedangkan anak-anak hanya memiliki hak"
+        ],
+        answer: 2,
+        explanation: "Norma merupakan kaidah/aturan tingkah laku, hak adalah sesuatu yang semestinya diterima, dan kewajiban adalah sesuatu yang harus dilaksanakan dengan tanggung jawab."
+      },
+      {
+        id: 14,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Mengidentifikasi sanksi yang diperoleh dari pelanggaran salah satu norma.",
+        level: "C2",
+        points: 1,
+        text: "Riko berbicara dengan nada tinggi dan tidak sopan kepada tetangga yang lebih tua. Sanksi yang umumnya diterima Riko akibat melanggar norma kesopanan tersebut adalah ....",
+        options: [
+          "dikenai denda uang oleh pengadilan negeri",
+          "mendapat teguran, cemoohan, atau dikucilkan oleh masyarakat sekitar",
+          "dihukum penjara oleh aparat kepolisian",
+          "mendapat nilai rendah pada mata pelajaran olahraga"
+        ],
+        answer: 1,
+        explanation: "Pelanggaran norma kesopanan mendapat sanksi sosial dari masyarakat berupa teguran, rasa malu, cemoohan, atau dikucilkan."
+      },
+      {
+        id: 15,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Memberikan contoh kewajiban anak di rumah.",
+        level: "C2",
+        points: 1,
+        text: "Berikut ini yang merupakan contoh kewajiban seorang anak di lingkungan rumah adalah ....",
+        options: [
+          "mendapatkan kasih sayang dan perlindungan dari ayah dan ibu",
+          "memperoleh makanan bergizi serta pakaian yang layak",
+          "mendapatkan bimbingan belajar dan waktu istirahat yang cukup",
+          "membantu merapikan tempat tidur dan mematuhi nasihat orang tua"
+        ],
+        answer: 3,
+        explanation: "Merapikan tempat tidur dan mematuhi nasihat orang tua adalah kewajiban anak di rumah, sedangkan pilihan A, B, dan C adalah hak anak."
+      },
+      {
+        id: 16,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menjelaskan pengertian musyawarah.",
+        level: "C2",
+        points: 1,
+        text: "Pengertian musyawarah yang paling tepat adalah ....",
+        options: [
+          "pembahasan bersama suatu masalah dengan maksud mencapai keputusan bersama demi kepentingan bersama",
+          "perdebatan untuk mencari siapa yang paling pandai berbicara di depan umum",
+          "pengambilan keputusan sepihak oleh ketua kelompok tanpa mendengar pendapat anggota",
+          "kegiatan menyampaikan keluhan tanpa perlu mencari jalan keluar bersama"
+        ],
+        answer: 0,
+        explanation: "Musyawarah adalah pembahasan bersama untuk menyatukan pendapat guna mencapai mufakat demi kepentingan bersama."
+      },
+      {
+        id: 17,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menentukan sikap yang baik saat bermusyawarah.",
+        level: "C3",
+        points: 1,
+        text: "Saat mengikuti musyawarah kelas untuk menentukan tujuan karya wisata, sikap yang baik ketika teman sedang menyampaikan pendapatnya adalah ....",
+        options: [
+          "langsung memotong pembicaraannya jika pendapatnya berbeda dengan kita",
+          "mengobrol sendiri dengan teman sebangku hingga diskusi selesai",
+          "mendengarkan dengan saksama hingga selesai lalu menyampaikan tanggapan secara santun",
+          "menertawakan usulannya karena dianggap kurang menarik"
+        ],
+        answer: 2,
+        explanation: "Menghargai pembicara dengan mendengarkan sampai selesai dan menanggapinya dengan santun merupakan etika utama dalam bermusyawarah."
+      },
+      {
+        id: 18,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menjelaskan manfaat musyawarah untuk mufakat.",
+        level: "C2",
+        points: 1,
+        text: "Salah satu manfaat utama dilakukannya musyawarah untuk mencapai mufakat adalah ....",
+        options: [
+          "keputusan hanya menguntungkan ketua rapat",
+          "masalah dapat diselesaikan secara adil dan terhindar dari perselisihan",
+          "waktu diskusi menjadi jauh lebih lama tanpa hasil",
+          "anggota yang pendiam tidak perlu ikut bertanggung jawab"
+        ],
+        answer: 1,
+        explanation: "Musyawarah menghasilkan keputusan yang disepakati bersama sehingga lebih adil, mudah dijalankan, dan mencegah perpecahan."
+      },
+      {
+        id: 19,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menunjukkan sikap dalam menerima hasil musyawarah.",
+        level: "C3",
+        points: 1,
+        text: "Dalam musyawarah pemilihan petugas upacara, usulan Dafa tidak terpilih karena sebagian besar anggota kelas menyepakati usulan lain. Sikap yang seharusnya ditunjukkan Dafa adalah ....",
+        options: [
+          "menolak melaksanakan tugas yang sudah diputuskan bersama",
+          "meminta musyawarah diulang sampai usulannya menang",
+          "meninggalkan ruang kelas dengan perasaan kesal",
+          "menerima keputusan musyawarah dengan lapang dada dan melaksanakannya dengan tanggung jawab"
+        ],
+        answer: 3,
+        explanation: "Setiap peserta musyawarah wajib menerima hasil keputusan bersama dengan lapang dada dan melaksanakannya dengan penuh tanggung jawab."
+      },
+      {
+        id: 20,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        indikator: "Menjelaskan prinsip musyawarah.",
+        level: "C2",
+        points: 1,
+        text: "Prinsip dasar yang harus dipegang dalam pelaksanaan musyawarah sesuai nilai Pancasila adalah ....",
+        options: [
+          "kekeluargaan, kesetaraan hak berpendapat, dan mengutamakan kepentingan bersama",
+          "kebebasan memaksakan pendapat pribadi kepada peserta yang lebih muda",
+          "mengutamakan kemenangan kelompok sendiri di atas kepentingan sekolah",
+          "keputusan sah apabila disetujui oleh satu orang pemimpin saja"
+        ],
+        answer: 0,
+        explanation: "Musyawarah berlandaskan asas kekeluargaan, persamaan hak dalam menyampaikan pendapat, dan mengutamakan kepentingan bersama."
+      },
+
+      // ==================== 21 - 25: BENAR-SALAH ====================
+      {
+        id: 21,
+        type: "bs",
+        typeLabel: "Benar – Salah",
+        indikator: "Menganalisis pernyataan yang benar/salah berdasarkan teks tentang penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari.",
+        level: "C4",
+        points: 2,
+        stimulus: TEKS_BACAAN_BS,
+        text: "<strong>Pernyataan 21:</strong> Kegiatan berdoa bersama sebelum memulai kerja bakti di SD Nusantara mencerminkan penerapan nilai ketuhanan yang menghargai keragaman keyakinan siswa.",
+        answer: true,
+        explanation: "Benar. Pada paragraf pertama dijelaskan bahwa ketua kelas memimpin doa bersama sesuai agama dan kepercayaan masing-masing sebelum kegiatan dimulai."
+      },
+      {
+        id: 22,
+        type: "bs",
+        typeLabel: "Benar – Salah",
+        indikator: "Menganalisis pernyataan yang benar/salah berdasarkan teks tentang penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari.",
+        level: "C4",
+        points: 2,
+        stimulus: TEKS_BACAAN_BS,
+        text: "<strong>Pernyataan 22:</strong> Pembagian tugas membersihkan lingkungan sekolah ditentukan secara sepihak oleh ketua kelas tanpa meminta pendapat teman-temannya.",
+        answer: false,
+        explanation: "Salah. Berdasarkan teks, seluruh siswa bermusyawarah selama sepuluh menit untuk membagi tugas membersihkan sekolah secara adil."
+      },
+      {
+        id: 23,
+        type: "bs",
+        typeLabel: "Benar – Salah",
+        indikator: "Menganalisis pernyataan yang benar/salah berdasarkan teks tentang penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari.",
+        level: "C4",
+        points: 2,
+        stimulus: TEKS_BACAAN_BS,
+        text: "<strong>Pernyataan 23:</strong> Program kotak <em>Peduli Sahabat</em> dalam teks tersebut menunjukkan keterkaitan antara nilai kemanusiaan dan keadilan sosial karena bantuan disalurkan secara merata kepada anak-anak panti asuhan.",
+        answer: true,
+        explanation: "Benar. Mengumpulkan bantuan bagi anak panti asuhan mencerminkan nilai kemanusiaan (sila ke-2) dan menyalurkannya secara merata mencerminkan keadilan sosial (sila ke-5)."
+      },
+      {
+        id: 24,
+        type: "bs",
+        typeLabel: "Benar – Salah",
+        indikator: "Menganalisis pernyataan yang benar/salah berdasarkan teks tentang penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari.",
+        level: "C4",
+        points: 2,
+        stimulus: TEKS_BACAAN_BS,
+        text: "<strong>Pernyataan 24:</strong> Dalam kegiatan <em>Sabtu Bersih dan Peduli</em>, kelompok tugas siswa dibagi berdasarkan kesamaan suku dan latar belakang keluarga.",
+        answer: false,
+        explanation: "Salah. Pada teks tertulis jelas bahwa pembagian tugas dilakukan secara adil tanpa membedakan asal suku maupun latar belakang keluarga."
+      },
+      {
+        id: 25,
+        type: "bs",
+        typeLabel: "Benar – Salah",
+        indikator: "Menganalisis pernyataan yang benar/salah berdasarkan teks tentang penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari.",
+        level: "C4",
+        points: 2,
+        stimulus: TEKS_BACAAN_BS,
+        text: "<strong>Pernyataan 25:</strong> Teks tersebut membuktikan bahwa penerapan seluruh sila Pancasila secara bersamaan dapat menciptakan kerukunan dan kenyamanan di lingkungan sekolah.",
+        answer: true,
+        explanation: "Benar. Seluruh sila diterapkan secara terpadu (berdoa, bermusyawarah, bekerja sama lintas suku, dan berbagi secara adil) sehingga tercipta lingkungan belajar yang rukun dan nyaman."
+      },
+
+      // ==================== 26 - 30: MENJODOHKAN ====================
+      {
+        id: 26,
+        type: "jodohkan",
+        typeLabel: "Menjodohkan",
+        indikator: "Menjodohkan pernyataan tentang norma, hak, dan kewajiban dengan pilihan jawaban yang benar.",
+        level: "C2",
+        points: 2,
+        matchingOptions: MATCHING_OPTIONS,
+        text: "<strong>Pernyataan 26:</strong> Peraturan hidup yang berasal dari wahyu Tuhan Yang Maha Esa melalui kitab suci dan memiliki sanksi berupa dosa di akhirat.",
+        answer: "A",
+        explanation: "Pasangan yang tepat adalah A (Norma Agama)."
+      },
+      {
+        id: 27,
+        type: "jodohkan",
+        typeLabel: "Menjodohkan",
+        indikator: "Menjodohkan pernyataan tentang norma, hak, dan kewajiban dengan pilihan jawaban yang benar.",
+        level: "C2",
+        points: 2,
+        matchingOptions: MATCHING_OPTIONS,
+        text: "<strong>Pernyataan 27:</strong> Kaidah yang bersumber dari suara hati nurani manusia sehingga pelanggarnya akan merasakan penyesalan dan gelisah.",
+        answer: "C",
+        explanation: "Pasangan yang tepat adalah C (Norma Kesusilaan)."
+      },
+      {
+        id: 28,
+        type: "jodohkan",
+        typeLabel: "Menjodohkan",
+        indikator: "Menjodohkan pernyataan tentang norma, hak, dan kewajiban dengan pilihan jawaban yang benar.",
+        level: "C2",
+        points: 2,
+        matchingOptions: MATCHING_OPTIONS,
+        text: "<strong>Pernyataan 28:</strong> Segala sesuatu yang layak diterima dan dimiliki oleh setiap anak sejak lahir, seperti kasih sayang, pendidikan, dan perlindungan.",
+        answer: "E",
+        explanation: "Pasangan yang tepat adalah E (Hak Anak)."
+      },
+      {
+        id: 29,
+        type: "jodohkan",
+        typeLabel: "Menjodohkan",
+        indikator: "Menjodohkan pernyataan tentang norma, hak, dan kewajiban dengan pilihan jawaban yang benar.",
+        level: "C2",
+        points: 2,
+        matchingOptions: MATCHING_OPTIONS,
+        text: "<strong>Pernyataan 29:</strong> Segala sesuatu yang harus dilaksanakan dengan penuh rasa tanggung jawab oleh seseorang sebelum menuntut haknya.",
+        answer: "B",
+        explanation: "Pasangan yang tepat adalah B (Kewajiban)."
+      },
+      {
+        id: 30,
+        type: "jodohkan",
+        typeLabel: "Menjodohkan",
+        indikator: "Menjodohkan pernyataan tentang norma, hak, dan kewajiban dengan pilihan jawaban yang benar.",
+        level: "C2",
+        points: 2,
+        matchingOptions: MATCHING_OPTIONS,
+        text: "<strong>Pernyataan 30:</strong> Peraturan tertulis yang dibuat oleh lembaga berwenang negara, bersifat memaksa, dan memiliki sanksi tegas seperti denda atau penjara.",
+        answer: "D",
+        explanation: "Pasangan yang tepat adalah D (Norma Hukum)."
+      },
+
+      // ==================== 31 - 35: PILIHAN GANDA KOMPLEKS ====================
+      {
+        id: 31,
+        type: "pgk",
+        typeLabel: "Pilihan Ganda Kompleks",
+        indikator: "Menganalisis pernyataan tentang musyawarah dengan memberikan tanda centang pada pilihan jawaban yang benar.",
+        level: "C4",
+        points: 3,
+        text: "Cermati pernyataan-pernyataan mengenai ciri-ciri musyawarah yang sesuai dengan nilai Pancasila berikut! Berilah tanda centang (✓) pada <strong>semua pernyataan yang benar</strong>.",
+        options: [
+          "Dilakukan oleh lebih dari satu orang untuk membahas persoalan bersama.",
+          "Setiap peserta memiliki kesempatan yang sama untuk menyampaikan pendapat.",
+          "Keputusan harus selalu mengikuti keinginan peserta yang paling kaya.",
+          "Bertujuan mencapai kesepakatan bersama (mufakat) demi kebaikan bersama."
+        ],
+        answers: [0, 1, 3],
+        explanation: "Jawaban benar: A, B, dan D. Dalam musyawarah tidak boleh ada diskriminasi status sosial maupun kekayaan (opsi C salah)."
+      },
+      {
+        id: 32,
+        type: "pgk",
+        typeLabel: "Pilihan Ganda Kompleks",
+        indikator: "Menganalisis pernyataan tentang musyawarah dengan memberikan tanda centang pada pilihan jawaban yang benar.",
+        level: "C4",
+        points: 3,
+        text: "Saat mengikuti musyawarah di kelas, setiap siswa harus menjaga etika berbicara. Berilah tanda centang (✓) pada <strong>sikap yang benar saat menyampaikan pendapat dalam musyawarah</strong>!",
+        options: [
+          "Berbicara dengan nada tinggi agar pendapat kita ditakuti peserta lain.",
+          "Mengacungkan tangan terlebih dahulu dan menunggu dipersilakan pimpinan rapat.",
+          "Menyampaikan gagasan dengan bahasa yang jelas, sopan, dan tidak menyinggung perasaan orang lain.",
+          "Memaksakan usulan pribadi meskipun mayoritas peserta tidak menyetujuinya."
+        ],
+        answers: [1, 2],
+        explanation: "Jawaban benar: B dan C. Mengacungkan tangan dan berbahasa sopan merupakan tata krama utama saat menyampaikan pendapat."
+      },
+      {
+        id: 33,
+        type: "pgk",
+        typeLabel: "Pilihan Ganda Kompleks",
+        indikator: "Menganalisis pernyataan tentang musyawarah dengan memberikan tanda centang pada pilihan jawaban yang benar.",
+        level: "C4",
+        points: 3,
+        text: "Perhatikan kegiatan-kegiatan di lingkungan sekolah berikut! Berilah tanda centang (✓) pada <strong>kegiatan yang tepat diselesaikan melalui musyawarah</strong>!",
+        options: [
+          "Menyusun jadwal piket kebersihan kelas bersama seluruh siswa.",
+          "Mengerjakan soal ulangan harian matematika secara bersama-sama.",
+          "Memilih pengurus kelas dan ketua regu pramuka.",
+          "Menentukan rencana kegiatan pentas seni kelas pada akhir semester."
+        ],
+        answers: [0, 2, 3],
+        explanation: "Jawaban benar: A, C, dan D. Ulangan harian (opsi B) merupakan evaluasi individu yang harus dikerjakan secara jujur dan mandiri."
+      },
+      {
+        id: 34,
+        type: "pgk",
+        typeLabel: "Pilihan Ganda Kompleks",
+        indikator: "Menganalisis pernyataan tentang musyawarah dengan memberikan tanda centang pada pilihan jawaban yang benar.",
+        level: "C4",
+        points: 3,
+        text: "Apabila suatu rapat telah menghasilkan keputusan mufakat, setiap anggota memiliki tanggung jawab terhadap keputusan tersebut. Berilah tanda centang (✓) pada <strong>pernyataan yang tepat mengenai sikap terhadap hasil musyawarah</strong>!",
+        options: [
+          "Melaksanakan hasil keputusan dengan sungguh-sungguh meskipun berbeda dengan usul pribadi.",
+          "Hanya mau menjalankan hasil musyawarah jika diawasi oleh guru.",
+          "Menghormati keputusan bersama demi menjaga persatuan dan kerukunan.",
+          "Membicarakan keburukan pimpinan rapat di belakang karena usul kita ditolak."
+        ],
+        answers: [0, 2],
+        explanation: "Jawaban benar: A dan C. Keputusan mufakat mengikat seluruh peserta sehingga wajib dihormati dan dilaksanakan dengan penuh tanggung jawab."
+      },
+      {
+        id: 35,
+        type: "pgk",
+        typeLabel: "Pilihan Ganda Kompleks",
+        indikator: "Menganalisis pernyataan tentang musyawarah dengan memberikan tanda centang pada pilihan jawaban yang benar.",
+        level: "C4",
+        points: 3,
+        text: "Pelaksanaan musyawarah mufakat mencerminkan berbagai nilai luhur bangsa Indonesia. Berilah tanda centang (✓) pada <strong>nilai-nilai luhur yang terkandung dalam musyawarah</strong>!",
+        options: [
+          "Nilai kebersamaan dan kekeluargaan.",
+          "Nilai persamaan derajat dan saling menghargai pendapat.",
+          "Nilai kebebasan mengemukakan pendapat secara bertanggung jawab.",
+          "Nilai persaingan bebas untuk menjatuhkan kelompok lain."
+        ],
+        answers: [0, 1, 2],
+        explanation: "Jawaban benar: A, B, dan C. Musyawarah menjunjung tinggi kebersamaan, kesetaraan, dan kebebasan berpendapat yang bertanggung jawab, bukan persaingan untuk saling menjatuhkan."
+      },
+
+      // ==================== 36 - 45: ISIAN ====================
+      {
+        id: 36,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Mengidentifikasi pengamalan Pancasila dalam kehidupan sehari-hari berdasarkan cerita.",
+        level: "C3",
+        points: 2.5,
+        text: "Ketika bermain di halaman sekolah, Farhan melihat adik kelasnya terjatuh hingga lututnya terluka. Farhan segera menolong dan mengantarnya ke ruang UKS untuk diobati. Sikap Farhan mencerminkan pengamalan Pancasila sila ke-....",
+        acceptableAnswers: ["2", "dua", "sila ke 2", "sila ke-2", "sila kedua", "kemanusiaan yang adil dan beradab"],
+        displayAnswer: "2 (Kemanusiaan yang Adil dan Beradab)",
+        explanation: "Menolong sesama yang mengalami musibah atau terluka merupakan pengamalan sila ke-2 Pancasila."
+      },
+      {
+        id: 37,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Mengidentifikasi penerapan nilai Pancasila berdasarkan gambar.",
+        level: "C2",
+        points: 2.5,
+        stimulus: SVG_BERDOA_BERSAMA,
+        text: "Perhatikan gambar di atas! Kegiatan berdoa bersama sebelum memulai pelajaran mencerminkan penerapan nilai Pancasila sila ke-....",
+        acceptableAnswers: ["1", "satu", "sila ke 1", "sila ke-1", "sila pertama", "ketuhanan yang maha esa"],
+        displayAnswer: "1 (Ketuhanan Yang Maha Esa)",
+        explanation: "Berdoa sebelum belajar merupakan wujud ketakwaan kepada Tuhan Yang Maha Esa sesuai sila ke-1 Pancasila."
+      },
+      {
+        id: 38,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Menjelaskan salah satu fungsi dari Pancasila.",
+        level: "C2",
+        points: 2.5,
+        text: "Kedudukan Pancasila sebagai sumber dari segala sumber hukum serta landasan utama dalam penyelenggaraan pemerintahan negara disebut fungsi Pancasila sebagai ....",
+        acceptableAnswers: ["dasar negara", "dasar negara indonesia", "dasar negara republik indonesia"],
+        displayAnswer: "Dasar negara",
+        explanation: "Sebagai dasar negara, Pancasila menjadi fondasi penyelenggaraan negara dan sumber dari segala sumber hukum di Indonesia."
+      },
+      {
+        id: 39,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Menjelaskan penerapan Pancasila dalam kehidupan sehari-hari.",
+        level: "C2",
+        points: 2.5,
+        text: "Membeli serta bangga memakai produk buatan perajin dalam negeri merupakan bentuk rasa cinta tanah air yang sesuai dengan pengamalan Pancasila sila ke-....",
+        acceptableAnswers: ["3", "tiga", "sila ke 3", "sila ke-3", "sila ketiga", "persatuan indonesia"],
+        displayAnswer: "3 (Persatuan Indonesia)",
+        explanation: "Cinta tanah air dan bangga terhadap produk buatan bangsa sendiri adalah wujud pengamalan sila ke-3 (Persatuan Indonesia)."
+      },
+      {
+        id: 40,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Mengidentifikasi jenis norma berdasarkan gambar.",
+        level: "C2",
+        points: 2.5,
+        stimulus: SVG_NORMA_KESOPANAN,
+        text: "Perhatikan gambar di atas! Perilaku anak yang berpamitan dan mencium tangan orang tua dengan santun sebelum berangkat ke sekolah merupakan penerapan norma ....",
+        acceptableAnswers: ["kesopanan", "norma kesopanan", "sopan santun"],
+        displayAnswer: "Norma kesopanan",
+        explanation: "Menghormati orang tua dengan berpamitan dan bertutur kata santun merupakan bagian dari norma kesopanan."
+      },
+      {
+        id: 41,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Mengidentifikasi jenis norma berdasarkan pernyataan.",
+        level: "C2",
+        points: 2.5,
+        text: "Aturan hidup yang bersumber dari hati nurani manusia untuk membedakan perbuatan baik dan buruk serta menimbulkan rasa penyesalan jika dilanggar disebut norma ....",
+        acceptableAnswers: ["kesusilaan", "norma kesusilaan"],
+        displayAnswer: "Norma kesusilaan",
+        explanation: "Norma kesusilaan bersumber dari hati nurani manusia dan sanksinya berupa rasa bersalah, malu, atau penyesalan batin."
+      },
+      {
+        id: 42,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Mengidentifikasi contoh penerapan norma dalam kehidupan sehari-hari.",
+        level: "C2",
+        points: 2.5,
+        text: "Sebagai bentuk ketaatan terhadap norma hukum di jalan raya, pengendara dan pembonceng sepeda motor wajib memakai pelindung kepala berstandar SNI yang disebut ....",
+        acceptableAnswers: ["helm", "helem", "helm sni"],
+        displayAnswer: "Helm",
+        explanation: "Memakai helm standar SNI saat berkendara sepeda motor merupakan kewajiban dalam aturan lalu lintas (norma hukum)."
+      },
+      {
+        id: 43,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Menjelaskan sikap yang benar dalam menerima hasil musyawarah.",
+        level: "C2",
+        points: 2.5,
+        text: "Apabila usulan kita tidak terpilih menjadi keputusan bersama dalam musyawarah, kita wajib menerimanya dengan ikhlas dan penuh rasa ....",
+        acceptableAnswers: ["lapang dada", "tanggung jawab", "ikhlas", "besar hati", "berlapang dada"],
+        displayAnswer: "Lapang dada / Tanggung jawab",
+        explanation: "Hasil musyawarah harus diterima dengan lapang dada (ikhlas) serta dilaksanakan dengan penuh tanggung jawab."
+      },
+      {
+        id: 44,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Menyebutkan lambang/simbol yang sesuai dengan pernyataan.",
+        level: "C1",
+        points: 2.5,
+        text: "Sila Pancasila yang mengajarkan pengambilan keputusan melalui musyawarah untuk mufakat dilambangkan pada perisai Garuda Pancasila dengan simbol ....",
+        acceptableAnswers: ["kepala banteng", "banteng"],
+        displayAnswer: "Kepala banteng",
+        explanation: "Sila ke-4 Pancasila dilambangkan dengan simbol Kepala Banteng."
+      },
+      {
+        id: 45,
+        type: "isian",
+        typeLabel: "Isian Singkat",
+        indikator: "Menyebutkan nama lain dari pengambilan keputusan melalui pemungutan suara.",
+        level: "C1",
+        points: 2.5,
+        text: "Apabila jalan musyawarah belum berhasil mencapai kata mufakat, pengambilan keputusan bersama dapat dilakukan melalui pemungutan suara terbanyak yang disebut ....",
+        acceptableAnswers: ["voting", "suara terbanyak"],
+        displayAnswer: "Voting",
+        explanation: "Pengambilan keputusan berdasarkan suara terbanyak disebut voting."
+      },
+
+      // ==================== 46 - 50: URAIAN ====================
+      {
+        id: 46,
+        type: "uraian",
+        typeLabel: "Uraian",
+        indikator: "Menjelaskan makna bahwa sila pada Pancasila tidak bisa dipisahkan.",
+        level: "C4",
+        points: 4,
+        text: "Jelaskan mengapa kelima sila dalam Pancasila merupakan satu kesatuan yang tidak dapat dipisahkan satu sama lain!",
+        keyPoints: [
+          "Kelima sila Pancasila merupakan satu kesatuan yang bulat, utuh, dan saling berkaitan.",
+          "Sila yang satu saling menjiwai dan dijiwai oleh sila yang lain (sila ke-1 menjiwai sila ke-2 sampai ke-5).",
+          "Pengamalan Pancasila harus dilakukan secara menyeluruh dan tidak boleh dipilih sebagian saja."
+        ],
+        criteria: [
+          {
+            label: "Menyebutkan konsep satu kesatuan utuh / saling berkaitan",
+            phrases: ["kesatuan", "utuh", "bulat", "saling berkaitan", "saling berhubungan", "terikat", "satu paket"]
+          },
+          {
+            label: "Menjelaskan hubungan saling menjiwai / melengkapi antarsila",
+            phrases: ["menjiwai", "dijiwai", "melengkapi", "mendasari", "menguatkan", "tidak berdiri sendiri"]
+          },
+          {
+            label: "Menjelaskan bahwa pengamalannya harus menyeluruh / tidak terpisah",
+            phrases: ["menyeluruh", "semua sila", "tidak sebagian", "bersama", "tidak boleh dipisah", "kelima sila"]
+          }
+        ],
+        antiPhrases: ["berdiri sendiri", "boleh dipilih sebagian", "tidak saling berhubungan"],
+        rubric: [
+          "Skor 4: Menjelaskan secara lengkap bahwa kelima sila merupakan satu kesatuan utuh, saling menjiwai/berkaitan, dan harus diamalkan secara menyeluruh.",
+          "Skor 3: Menjelaskan dua unsur utama dengan benar dan logis.",
+          "Skor 2: Jawaban sebagian benar namun penjelasan masih umum atau baru memuat satu unsur penting.",
+          "Skor 1: Jawaban sangat singkat dan hanya menunjukkan sedikit pemahaman.",
+          "Skor 0: Tidak menjawab atau jawaban tidak relevan."
+        ]
+      },
+      {
+        id: 47,
+        type: "uraian",
+        typeLabel: "Uraian",
+        indikator: "Menyebutkan kewajiban anak di rumah.",
+        level: "C2",
+        points: 4,
+        text: "Sebutkan 3 (tiga) contoh kewajiban yang harus kamu laksanakan sebagai seorang anak di lingkungan rumah!",
+        keyPoints: [
+          "Menghormati, menyayangi, dan mematuhi nasihat orang tua.",
+          "Membantu pekerjaan orang tua di rumah sesuai kemampuan (menyapu, merapikan tempat tidur).",
+          "Menjaga kebersihan dan ketertiban rumah serta belajar dengan tekun."
+        ],
+        criteria: [
+          {
+            label: "Menghormati / mematuhi nasihat orang tua",
+            phrases: ["menghormati", "mematuhi", "patuh", "orang tua", "nasihat", "berbakti", "sopan kepada orang tua"]
+          },
+          {
+            label: "Membantu pekerjaan rumah tangga orang tua",
+            phrases: ["membantu", "membersihkan", "merapikan", "menyapu", "mencuci", "mengepel", "membereskan"]
+          },
+          {
+            label: "Belajar dengan rajin / menjaga kebersihan dan kerukunan rumah",
+            phrases: ["belajar", "menjaga kebersihan", "menyayangi adik", "menyayangi kakak", "rukun", "hemat listrik", "hemat air"]
+          }
+        ],
+        antiPhrases: ["mendapat uang jajan", "mendapat kasih sayang", "diberi makan", "mendapat perlindungan"],
+        rubric: [
+          "Skor 4: Menyebutkan 3 atau lebih kewajiban anak di rumah secara tepat, jelas, dan bukan merupakan hak.",
+          "Skor 3: Menyebutkan 2 kewajiban anak di rumah dengan benar.",
+          "Skor 2: Menyebutkan 1 kewajiban dengan benar atau mencampur dengan hak anak.",
+          "Skor 1: Jawaban sangat terbatas dan kurang tepat.",
+          "Skor 0: Tidak menjawab atau hanya menyebutkan hak anak."
+        ]
+      },
+      {
+        id: 48,
+        type: "uraian",
+        typeLabel: "Uraian",
+        indikator: "Menganalisis hal yang merupakan pelanggaran mengenai jenis norma dan bentuk sanksi akibat pelanggaran tersebut.",
+        level: "C4",
+        points: 4,
+        text: "Bacalah kasus berikut!\n<em>Pak Doni sering membuang sampah rumah tangga ke sungai di dekat permukiman warga, padahal sudah terpasang papan larangan dan peraturan daerah tentang kebersihan lingkungan. Akibatnya, aliran sungai tersumbat saat hujan deras.</em>\nAnalisislah:\na. Jenis norma apa saja yang dilanggar oleh Pak Doni?\nb. Apa bentuk sanksi yang dapat diterima Pak Doni akibat pelanggaran tersebut?",
+        keyPoints: [
+          "Jenis norma yang dilanggar: Norma Hukum (melanggar peraturan daerah/papan larangan resmi) dan Norma Kesopanan/Sosial (mengganggu kenyamanan dan merugikan warga sekitar).",
+          "Bentuk sanksi: Sanksi hukum yang tegas berupa teguran resmi atau denda sesuai peraturan daerah, serta sanksi sosial berupa teguran atau cemoohan dari warga."
+        ],
+        criteria: [
+          {
+            label: "Mengidentifikasi pelanggaran Norma Hukum (peraturan daerah)",
+            phrases: ["norma hukum", "hukum", "peraturan daerah", "perda", "aturan pemerintah"]
+          },
+          {
+            label: "Mengidentifikasi pelanggaran Norma Kesopanan / Sosial / Kesusilaan",
+            phrases: ["norma kesopanan", "kesopanan", "norma sosial", "norma kesusilaan", "kesusilaan", "merugikan warga"]
+          },
+          {
+            label: "Menjelaskan bentuk sanksi (denda / teguran resmi / teguran warga)",
+            phrases: ["denda", "teguran", "sanksi", "cemooh", "hukuman", "kerja sosial", "membersihkan sungai"]
+          }
+        ],
+        antiPhrases: ["tidak ada sanksi", "tidak melanggar norma", "diperbolehkan"],
+        rubric: [
+          "Skor 4: Mengidentifikasi jenis norma yang dilanggar (norma hukum dan kesopanan/sosial) serta menjelaskan bentuk sanksinya (denda/teguran resmi dan teguran warga) dengan tepat.",
+          "Skor 3: Mengidentifikasi jenis norma dan sanksi dengan benar tetapi baru menjelaskan salah satu aspek secara lengkap.",
+          "Skor 2: Hanya menjawab benar pada bagian jenis norma saja atau sanksi saja.",
+          "Skor 1: Jawaban sangat terbatas dan kurang sesuai analisis kasus.",
+          "Skor 0: Tidak menjawab atau jawaban tidak sesuai."
+        ]
+      },
+      {
+        id: 49,
+        type: "uraian",
+        typeLabel: "Uraian",
+        indikator: "Menentukan contoh penerapan musyawarah di lingkungan rumah.",
+        level: "C3",
+        points: 4,
+        text: "Tuliskan 3 (tiga) contoh penerapan kegiatan musyawarah yang dapat dilakukan bersama anggota keluarga di lingkungan rumah!",
+        keyPoints: [
+          "Bermusyawarah membagi jadwal tugas membersihkan rumah antaranggota keluarga.",
+          "Bermusyawarah menentukan tempat tujuan liburan atau rekreasi keluarga.",
+          "Bermusyawarah menyepakati aturan waktu belajar, bermain, dan penggunaan gawai di rumah."
+        ],
+        criteria: [
+          {
+            label: "Musyawarah pembagian tugas / kebersihan rumah",
+            phrases: ["tugas", "membersihkan", "kerja bakti", "jadwal", "pekerjaan rumah", "bersih-bersih", "piket rumah"]
+          },
+          {
+            label: "Musyawarah rencana liburan / rekreasi / kegiatan keluarga",
+            phrases: ["liburan", "rekreasi", "wisata", "tujuan", "acara keluarga", "kunjungan"]
+          },
+          {
+            label: "Musyawarah kesepakatan aturan rumah / belajar / menu makan",
+            phrases: ["aturan", "belajar", "bermain", "gawai", "hp", "menu", "makan", "kesepakatan"]
+          }
+        ],
+        antiPhrases: ["memilih ketua kelas", "memilih ketua osis", "piket kelas"],
+        rubric: [
+          "Skor 4: Menuliskan 3 atau lebih contoh nyata musyawarah dalam keluarga di rumah secara jelas dan tepat.",
+          "Skor 3: Menuliskan 2 contoh musyawarah di rumah dengan tepat.",
+          "Skor 2: Menuliskan 1 contoh musyawarah di rumah dengan tepat.",
+          "Skor 1: Contoh yang diberikan kurang mencerminkan kegiatan musyawarah keluarga.",
+          "Skor 0: Tidak menjawab atau jawaban tidak sesuai."
+        ]
+      },
+      {
+        id: 50,
+        type: "uraian",
+        typeLabel: "Uraian",
+        indikator: "Menyebutkan akibat jika tidak ada musyawarah.",
+        level: "C4",
+        points: 4,
+        text: "Apa saja akibat yang dapat terjadi apabila pengambilan keputusan bersama di sekolah atau masyarakat dilakukan tanpa melalui musyawarah? Sebutkan 3 (tiga) akibatnya!",
+        keyPoints: [
+          "Timbul perselisihan, pertengkaran, atau perpecahan antaranggota.",
+          "Keputusan menjadi tidak adil karena hanya menguntungkan pihak tertentu.",
+          "Muncul sikap egois (ingin menang sendiri) dan keputusan sulit dilaksanakan bersama."
+        ],
+        criteria: [
+          {
+            label: "Menimbulkan perselisihan / pertengkaran / perpecahan",
+            phrases: ["perselisihan", "pertengkaran", "perpecahan", "konflik", "ribut", "bertengkar", "tidak rukun"]
+          },
+          {
+            label: "Keputusan bersifat sepihak / tidak adil / merugikan",
+            phrases: ["tidak adil", "sepihak", "merugikan", "memihak", "berat sebelah"]
+          },
+          {
+            label: "Muncul sikap egois / keputusan ditolak atau sulit dijalankan",
+            phrases: ["egois", "menang sendiri", "tidak didukung", "sulit dilaksanakan", "kecewa", "ditolak", "tidak dipatuhi"]
+          }
+        ],
+        antiPhrases: ["semakin rukun", "tidak ada masalah", "lebih adil"],
+        rubric: [
+          "Skor 4: Menyebutkan 3 atau lebih akibat negatif jika tidak ada musyawarah secara logis dan jelas.",
+          "Skor 3: Menyebutkan 2 akibat dengan benar dan jelas.",
+          "Skor 2: Menyebutkan 1 akibat dengan benar.",
+          "Skor 1: Jawaban sangat umum dan kurang menunjukkan pemahaman dampak tidak bermusyawarah.",
+          "Skor 0: Tidak menjawab atau jawaban tidak sesuai."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI CBT
+    // =========================================================================
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 menit
+    const STORAGE_KEY = "cbt_asas1_pancasila_kls6_state_v2";
+    const SESSION_AI_KEY = "cbt_asas1_ai_session_cfg";
+
+    let state = {
+      started: false,
+      submitted: false,
+      studentName: "",
+      studentClass: "",
+      currentIndex: 0,
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      answers: {}, // { [questionId]: value }
+      flagged: {}, // { [questionId]: true }
+      teacherEssayOverrides: {}, // { [questionId]: 0..4 }
+      aiEssayResults: {}, // { [questionId]: { score, reason, needsReview } }
+      tabSwitchCount: 0,
+      fontScale: 1,
+      theme: "light"
+    };
+
+    let timerInterval = null;
+
+    // =========================================================================
+    // INISIALISASI & PENYIMPANAN LOKAL
+    // =========================================================================
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        // Abaikan jika storage diblokir browser
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Abaikan jika storage penuh
+      }
+    }
+
+    function applyThemeAndFont() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      const btnTheme = document.getElementById("btnTheme");
+      btnTheme.textContent = state.theme === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+    }
+
+    // =========================================================================
+    // KONTROL HEADER (TEMA, FONT, FULLSCREEN)
+    // =========================================================================
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyThemeAndFont();
+      saveState();
+    });
+
+    document.getElementById("btnFontUp").addEventListener("click", () => {
+      state.fontScale = Math.min(1.25, +(state.fontScale + 0.08).toFixed(2));
+      applyThemeAndFont();
+      saveState();
+    });
+
+    document.getElementById("btnFontDown").addEventListener("click", () => {
+      state.fontScale = Math.max(0.88, +(state.fontScale - 0.08).toFixed(2));
+      applyThemeAndFont();
+      saveState();
+    });
+
+    document.getElementById("btnFullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    // =========================================================================
+    // KEAMANAN DASAR BROWSER (ANTI ACCIDENTAL REFRESH & PINDAH TAB)
+    // =========================================================================
+    window.addEventListener("beforeunload", (e) => {
+      if (state.started && !state.submitted) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && state.started && !state.submitted) {
+        state.tabSwitchCount += 1;
+        saveState();
+        const banner = document.getElementById("securityBanner");
+        const msg = document.getElementById("securityMsg");
+        msg.textContent = `Peringatan (${state.tabSwitchCount}x): Anda terdeteksi meninggalkan tab ujian. Harap fokus menyelesaikan soal.`;
+        banner.classList.remove("hidden");
+      }
+    });
+
+    // =========================================================================
+    // MULAI UJIAN & TIMER REAL-TIME
+    // =========================================================================
+    document.getElementById("startForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("inputNama").value.trim();
+      const kelas = document.getElementById("inputKelas").value.trim();
+      if (!nama || !kelas) return;
+
+      // Simpan konfigurasi API opsional hanya di sessionStorage (hilang saat tab ditutup)
+      const aiEndpoint = document.getElementById("aiEndpointInput")?.value.trim() || "";
+      const aiModel = document.getElementById("aiModelInput")?.value.trim() || "gpt-4o-mini";
+      const aiKey = document.getElementById("aiKeyInput")?.value.trim() || "";
+      try {
+        if (aiEndpoint && aiKey) {
+          sessionStorage.setItem(SESSION_AI_KEY, JSON.stringify({ aiEndpoint, aiModel, aiKey }));
+        } else {
+          sessionStorage.removeItem(SESSION_AI_KEY);
+        }
+      } catch (err) {}
+
+      state.studentName = nama;
+      state.studentClass = kelas;
+      state.started = true;
+      state.submitted = false;
+      state.remainingSeconds = EXAM_DURATION_SECONDS;
+      saveState();
+      enterExamMode();
+    });
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const timerEl = document.getElementById("timerDisplay");
+      timerEl.textContent = `⏱ ${formatTime(state.remainingSeconds)}`;
+      timerEl.classList.remove("warning", "danger");
+      if (state.remainingSeconds <= 180) {
+        timerEl.classList.add("danger");
+      } else if (state.remainingSeconds <= 600) {
+        timerEl.classList.add("warning");
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!state.started || state.submitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        state.remainingSeconds -= 1;
+        if (state.remainingSeconds <= 0) {
+          state.remainingSeconds = 0;
+          updateTimerUI();
+          clearInterval(timerInterval);
+          finalizeExam(true);
+          return;
+        }
+        updateTimerUI();
+        if (state.remainingSeconds % 5 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+
+    function enterExamMode() {
+      document.getElementById("screenWelcome").classList.add("hidden");
+      document.getElementById("screenResult").classList.add("hidden");
+      document.getElementById("screenExam").classList.remove("hidden");
+      document.getElementById("mobileBottomBar").classList.remove("hidden");
+
+      const badge = document.getElementById("studentBadge");
+      badge.textContent = `👤 ${state.studentName} (${state.studentClass})`;
+      badge.classList.remove("hidden");
+
+      document.getElementById("timerDisplay").classList.remove("hidden");
+
+      buildNavGrid();
+      renderQuestion(state.currentIndex);
+      updateProgress();
+      startTimer();
+    }
+
+    // =========================================================================
+    // CEK STATUS JAWABAN PER SOAL
+    // =========================================================================
+    function isQuestionAnswered(q) {
+      const val = state.answers[q.id];
+      if (q.type === "pg") return typeof val === "number";
+      if (q.type === "bs") return typeof val === "boolean";
+      if (q.type === "jodohkan") return typeof val === "string" && val.length > 0;
+      if (q.type === "pgk") return Array.isArray(val) && val.length > 0;
+      if (q.type === "isian" || q.type === "uraian") return typeof val === "string" && val.trim().length > 0;
+      return false;
+    }
+
+    function updateProgress() {
+      let answeredCount = 0;
+      QUESTIONS.forEach((q) => {
+        if (isQuestionAnswered(q)) answeredCount++;
+      });
+
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("progressText").textContent = `${answeredCount} / ${QUESTIONS.length} Terjawab`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("mobDrawer").textContent = `☰ Daftar (${answeredCount}/${QUESTIONS.length})`;
+
+      const buttons = document.querySelectorAll(".nav-num-btn");
+      buttons.forEach((btn, idx) => {
+        const q = QUESTIONS[idx];
+        btn.classList.remove("answered", "flagged", "current");
+        if (state.flagged[q.id]) {
+          btn.classList.add("flagged");
+        } else if (isQuestionAnswered(q)) {
+          btn.classList.add("answered");
+        }
+        if (idx === state.currentIndex) {
+          btn.classList.add("current");
+        }
+      });
+    }
+
+    function buildNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-num-btn";
+        btn.textContent = q.id;
+        btn.title = `Soal ${q.id} (${q.typeLabel})`;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          saveState();
+          renderQuestion(idx);
+          updateProgress();
+          document.getElementById("sidebarPanel").classList.remove("mobile-open");
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // RENDER SOAL SESUAI BENTUKNYA
+    // =========================================================================
+    function renderQuestion(index) {
+      const q = QUESTIONS[index];
+      document.getElementById("qNumCircle").textContent = q.id;
+      document.getElementById("qNumTitle").textContent = `Soal Nomor ${q.id} dari ${QUESTIONS.length}`;
+      document.getElementById("qTypeBadge").textContent = `${q.typeLabel} • ${q.points} Poin`;
+
+      const stimArea = document.getElementById("qStimulusArea");
+      stimArea.innerHTML = q.stimulus ? q.stimulus : "";
+
+      const qTextEl = document.getElementById("qText");
+      qTextEl.innerHTML = q.text.replace(/\n/g, "<br>");
+
+      const ansArea = document.getElementById("qAnswerArea");
+      ansArea.innerHTML = "";
+
+      if (q.type === "pg") {
+        const hint = document.createElement("span");
+        hint.className = "q-instruction";
+        hint.textContent = "Pilih salah satu jawaban yang paling tepat:";
+        ansArea.appendChild(hint);
+
+        const list = document.createElement("div");
+        list.className = "options-list";
+        const letters = ["A", "B", "C", "D"];
+
+        q.options.forEach((optText, optIdx) => {
+          const item = document.createElement("div");
+          item.className = "option-item" + (state.answers[q.id] === optIdx ? " selected" : "");
+          item.innerHTML = `
+            <span class="opt-key">${letters[optIdx]}</span>
+            <span class="opt-label">${optText}</span>
+          `;
+          item.addEventListener("click", () => {
+            state.answers[q.id] = optIdx;
+            saveState();
+            renderQuestion(index);
+            updateProgress();
+          });
+          list.appendChild(item);
+        });
+        ansArea.appendChild(list);
+      }
+
+      else if (q.type === "bs") {
+        const hint = document.createElement("span");
+        hint.className = "q-instruction";
+        hint.textContent = "Tentukan kebenaran pernyataan di atas berdasarkan teks bacaan:";
+        ansArea.appendChild(hint);
+
+        const grid = document.createElement("div");
+        grid.className = "bs-grid";
+
+        const choices = [
+          { val: true, label: "✔ Benar" },
+          { val: false, label: "✖ Salah" }
+        ];
+
+        choices.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bs-btn" + (state.answers[q.id] === c.val ? " selected" : "");
+          btn.textContent = c.label;
+          btn.addEventListener("click", () => {
+            state.answers[q.id] = c.val;
+            saveState();
+            renderQuestion(index);
+            updateProgress();
+          });
+          grid.appendChild(btn);
+        });
+        ansArea.appendChild(grid);
+      }
+
+      else if (q.type === "jodohkan") {
+        const refBox = document.createElement("div");
+        refBox.className = "matching-ref-box";
+        refBox.innerHTML = `
+          <div class="matching-ref-title">Daftar Pilihan Pasangan Jawaban (Kolom Kanan):</div>
+          <div class="matching-ref-list">
+            ${q.matchingOptions.map((o) => `<div class="matching-ref-item"><strong>${o.key}.</strong> ${o.text}</div>`).join("")}
+          </div>
+        `;
+        ansArea.appendChild(refBox);
+
+        const hint = document.createElement("span");
+        hint.className = "q-instruction";
+        hint.textContent = "Pilih pasangan jawaban yang tepat untuk pernyataan nomor " + q.id + ":";
+        ansArea.appendChild(hint);
+
+        const list = document.createElement("div");
+        list.className = "options-list";
+
+        q.matchingOptions.forEach((optObj) => {
+          const item = document.createElement("div");
+          item.className = "option-item" + (state.answers[q.id] === optObj.key ? " selected" : "");
+          item.innerHTML = `
+            <span class="opt-key">${optObj.key}</span>
+            <span class="opt-label">${optObj.text}</span>
+          `;
+          item.addEventListener("click", () => {
+            state.answers[q.id] = optObj.key;
+            saveState();
+            renderQuestion(index);
+            updateProgress();
+          });
+          list.appendChild(item);
+        });
+        ansArea.appendChild(list);
+      }
+
+      else if (q.type === "pgk") {
+        const hint = document.createElement("span");
+        hint.className = "q-instruction";
+        hint.textContent = "Berilah tanda centang (✓) pada semua pilihan jawaban yang benar (dapat memilih lebih dari satu):";
+        ansArea.appendChild(hint);
+
+        const list = document.createElement("div");
+        list.className = "options-list";
+        const currentSelected = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+
+        q.options.forEach((optText, optIdx) => {
+          const isChecked = currentSelected.includes(optIdx);
+          const item = document.createElement("div");
+          item.className = "option-item" + (isChecked ? " selected" : "");
+          item.innerHTML = `
+            <span class="opt-checkbox">${isChecked ? "✓" : ""}</span>
+            <span class="opt-label">${optText}</span>
+          `;
+          item.addEventListener("click", () => {
+            let updated = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+            if (updated.includes(optIdx)) {
+              updated = updated.filter((v) => v !== optIdx);
+            } else {
+              updated.push(optIdx);
+              updated.sort((a, b) => a - b);
+            }
+            state.answers[q.id] = updated;
+            saveState();
+            renderQuestion(index);
+            updateProgress();
+          });
+          list.appendChild(item);
+        });
+        ansArea.appendChild(list);
+      }
+
+      else if (q.type === "isian") {
+        const hint = document.createElement("span");
+        hint.className = "q-instruction";
+        hint.textContent = "Ketik jawaban singkat dengan jelas pada kolom di bawah ini:";
+        ansArea.appendChild(hint);
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "isian-input";
+        input.placeholder = "Tulis jawaban singkat Anda di sini...";
+        input.value = state.answers[q.id] || "";
+        input.addEventListener("input", (e) => {
+          state.answers[q.id] = e.target.value;
+          saveState();
+          updateProgress();
+        });
+        ansArea.appendChild(input);
+      }
+
+      else if (q.type === "uraian") {
+        const hint = document.createElement("span");
+        hint.className = "q-instruction";
+        hint.textContent = "Tuliskan jawaban uraian secara lengkap dan jelas:";
+        ansArea.appendChild(hint);
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "uraian-textarea";
+        textarea.placeholder = "Tuliskan penjelasan jawaban Anda secara runtut...";
+        textarea.value = state.answers[q.id] || "";
+
+        const counter = document.createElement("div");
+        counter.className = "char-counter";
+        counter.textContent = `${textarea.value.length} karakter`;
+
+        textarea.addEventListener("input", (e) => {
+          state.answers[q.id] = e.target.value;
+          counter.textContent = `${e.target.value.length} karakter`;
+          saveState();
+          updateProgress();
+        });
+
+        ansArea.appendChild(textarea);
+        ansArea.appendChild(counter);
+      }
+
+      // Flag button state
+      const btnFlag = document.getElementById("btnFlag");
+      if (state.flagged[q.id]) {
+        btnFlag.classList.add("active");
+        btnFlag.textContent = "⚑ Ditandai Ragu-Ragu";
+      } else {
+        btnFlag.classList.remove("active");
+        btnFlag.textContent = "⚑ Tandai Ragu-Ragu";
+      }
+
+      // Prev / Next state
+      document.getElementById("btnPrev").disabled = index === 0;
+      document.getElementById("mobPrev").disabled = index === 0;
+
+      const isLast = index === QUESTIONS.length - 1;
+      document.getElementById("btnNext").textContent = isLast ? "Selesai & Kumpulkan ✓" : "Berikutnya →";
+      document.getElementById("mobNext").textContent = isLast ? "Kumpul ✓" : "Ber →";
+    }
+
+    // =========================================================================
+    // NAVIGASI TOMBOL BAWAH & MOBILE
+    // =========================================================================
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        saveState();
+        renderQuestion(state.currentIndex);
+        updateProgress();
+      }
+    }
+
+    function goNext() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex += 1;
+        saveState();
+        renderQuestion(state.currentIndex);
+        updateProgress();
+      } else {
+        openConfirmModal();
+      }
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", goPrev);
+    document.getElementById("mobPrev").addEventListener("click", goPrev);
+    document.getElementById("btnNext").addEventListener("click", goNext);
+    document.getElementById("mobNext").addEventListener("click", goNext);
+
+    document.getElementById("btnFlag").addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIndex];
+      state.flagged[q.id] = !state.flagged[q.id];
+      saveState();
+      renderQuestion(state.currentIndex);
+      updateProgress();
+    });
+
+    document.getElementById("mobDrawer").addEventListener("click", () => {
+      document.getElementById("sidebarPanel").classList.toggle("mobile-open");
+    });
+
+    // =========================================================================
+    // KONFIRMASI & KOREKSI OTOMATIS SELURUH SOAL
+    // =========================================================================
+    function openConfirmModal() {
+      let unanswered = 0;
+      let flaggedCount = 0;
+      QUESTIONS.forEach((q) => {
+        if (!isQuestionAnswered(q)) unanswered++;
+        if (state.flagged[q.id]) flaggedCount++;
+      });
+
+      const msgEl = document.getElementById("confirmModalText");
+      if (unanswered > 0 || flaggedCount > 0) {
+        msgEl.textContent = `Masih terdapat ${unanswered} soal belum dijawab dan ${flaggedCount} soal ditandai ragu-ragu. Setelah dikirim, seluruh 50 soal akan langsung dikoreksi otomatis.`;
+      } else {
+        msgEl.textContent = "Seluruh 50 soal telah terjawab. Tekan tombol di bawah untuk langsung mengoreksi semua jawaban dan melihat nilai akhir.";
+      }
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnFinishExam").addEventListener("click", openConfirmModal);
+    document.getElementById("btnCancelSubmit").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnConfirmSubmit").addEventListener("click", async () => {
+      const confirmBtn = document.getElementById("btnConfirmSubmit");
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Mengoreksi seluruh jawaban...";
+      await runOptionalAiEssayEvaluation();
+      document.getElementById("confirmModal").classList.add("hidden");
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = "Ya, Kumpulkan Sekarang";
+      finalizeExam(false);
+    });
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, " ")
+        .replace(/[-_]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // Opsional: Evaluasi AI jika guru/proktor memasukkan endpoint & key pada sesi ini
+    async function runOptionalAiEssayEvaluation() {
+      let cfg = null;
+      try {
+        const raw = sessionStorage.getItem(SESSION_AI_KEY);
+        if (raw) cfg = JSON.parse(raw);
+      } catch (e) {}
+
+      if (!cfg || !cfg.aiEndpoint || !cfg.aiKey) return;
+
+      const essayQuestions = QUESTIONS.filter((q) => q.type === "uraian");
+      for (const q of essayQuestions) {
+        const ans = (state.answers[q.id] || "").trim();
+        if (!ans) continue;
+        try {
+          const prompt = [
+            "Anda adalah penilai asesmen SD kelas 6. Bandingkan jawaban siswa dengan rubrik dan tentukan skor bulat 0 sampai 4.",
+            `Pertanyaan: ${q.text}`,
+            `Kunci Poin: ${q.keyPoints.join(" | ")}`,
+            `Rubrik: ${q.rubric.join(" | ")}`,
+            `Jawaban Siswa: ${ans}`,
+            'Balas HANYA format JSON valid: {"score": 0, "reason": "alasan singkat", "needsReview": false}'
+          ].join("\n");
+
+          const resp = await fetch(cfg.aiEndpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${cfg.aiKey}`
+            },
+            body: JSON.stringify({
+              model: cfg.aiModel || "gpt-4o-mini",
+              messages: [{ role: "user", content: prompt }],
+              temperature: 0.1
+            })
+          });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const content = data?.choices?.[0]?.message?.content || "";
+          const jsonMatch = content.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            const parsed = JSON.parse(jsonMatch[0]);
+            const sc = Math.max(0, Math.min(4, Math.round(Number(parsed.score) || 0)));
+            state.aiEssayResults[q.id] = {
+              score: sc,
+              reason: String(parsed.reason || "Dinilai oleh AI sesuai rubrik."),
+              needsReview: Boolean(parsed.needsReview) || sc <= 2
+            };
+          }
+        } catch (err) {
+          // Fallback otomatis ke mesin rubrik bawaan jika API gagal/offline
+        }
+      }
+      saveState();
+    }
+
+    function evaluateEssayRubric(q, rawAnswer) {
+      if (typeof state.teacherEssayOverrides[q.id] === "number") {
+        return {
+          score: state.teacherEssayOverrides[q.id],
+          reason: "Skor telah diverifikasi/disesuaikan oleh guru.",
+          criteriaStatus: [],
+          needsReview: false,
+          isManual: true
+        };
+      }
+
+      if (state.aiEssayResults && state.aiEssayResults[q.id]) {
+        const aiRes = state.aiEssayResults[q.id];
+        return {
+          score: aiRes.score,
+          reason: aiRes.reason,
+          criteriaStatus: [],
+          needsReview: aiRes.needsReview,
+          isManual: false
+        };
+      }
+
+      const norm = normalizeText(rawAnswer);
+      if (!norm) {
+        return {
+          score: 0,
+          reason: "Tidak ada jawaban yang dituliskan.",
+          criteriaStatus: q.criteria.map((c) => ({ label: c.label, met: false })),
+          needsReview: false,
+          isManual: false
+        };
+      }
+
+      const criteriaStatus = q.criteria.map((c) => {
+        const met = c.phrases.some((ph) => norm.includes(normalizeText(ph)));
+        return { label: c.label, met };
+      });
+
+      const metCount = criteriaStatus.filter((c) => c.met).length;
+      const hasAntiConcept = (q.antiPhrases || []).some((ap) => norm.includes(normalizeText(ap)));
+      const wordCount = norm.split(" ").filter(Boolean).length;
+
+      let score = 0;
+      let reason = "";
+      let needsReview = false;
+
+      if (hasAntiConcept && metCount === 0) {
+        score = 0;
+        reason = "Konsep jawaban bertentangan dengan pertanyaan pada rubrik.";
+        needsReview = true;
+      } else if (metCount >= 3 && wordCount >= 6 && !hasAntiConcept) {
+        score = 4;
+        reason = "Sangat baik: seluruh 3 kriteria konsep utama pada rubrik terpenuhi secara jelas.";
+        needsReview = false;
+      } else if (metCount === 2 || (metCount >= 3 && (wordCount < 6 || hasAntiConcept))) {
+        score = 3;
+        reason = "Baik: 2 dari 3 unsur penting rubrik terpenuhi dengan tepat.";
+        needsReview = hasAntiConcept;
+      } else if (metCount === 1) {
+        score = 2;
+        reason = "Cukup: baru memuat 1 unsur penting dari rubrik penskoran.";
+        needsReview = true;
+      } else {
+        score = 1;
+        reason = "Jawaban terisi namun kata kunci konsep utama rubrik belum teridentifikasi jelas.";
+        needsReview = true;
+      }
+
+      return { score, reason, criteriaStatus, needsReview, isManual: false };
+    }
+
+    function evaluateObjectiveQuestion(q) {
+      const userAns = state.answers[q.id];
+
+      if (q.type === "pg") {
+        const correct = userAns === q.answer;
+        return { correct, earned: correct ? q.points : 0 };
+      }
+
+      if (q.type === "bs") {
+        const correct = userAns === q.answer;
+        return { correct, earned: correct ? q.points : 0 };
+      }
+
+      if (q.type === "jodohkan") {
+        const correct = userAns === q.answer;
+        return { correct, earned: correct ? q.points : 0 };
+      }
+
+      if (q.type === "pgk") {
+        const arr = Array.isArray(userAns) ? [...userAns].sort((a, b) => a - b) : [];
+        const target = [...q.answers].sort((a, b) => a - b);
+        const correct = arr.length === target.length && arr.every((v, i) => v === target[i]);
+        return { correct, earned: correct ? q.points : 0 };
+      }
+
+      if (q.type === "isian") {
+        const normUser = normalizeText(userAns);
+        const correct = normUser.length > 0 && q.acceptableAnswers.some((acc) => normalizeText(acc) === normUser);
+        return { correct, earned: correct ? q.points : 0 };
+      }
+
+      return { correct: false, earned: 0 };
+    }
+
+    function finalizeExam(isAutoTimeout) {
+      state.submitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+      saveState();
+
+      document.getElementById("screenWelcome").classList.add("hidden");
+      document.getElementById("screenExam").classList.add("hidden");
+      document.getElementById("mobileBottomBar").classList.add("hidden");
+      document.getElementById("timerDisplay").classList.add("hidden");
+      document.getElementById("securityBanner").classList.add("hidden");
+      document.getElementById("screenResult").classList.remove("hidden");
+
+      const badge = document.getElementById("studentBadge");
+      badge.textContent = `👤 ${state.studentName} (${state.studentClass})`;
+      badge.classList.remove("hidden");
+
+      renderResults(isAutoTimeout);
+    }
+
+    function renderResults(isAutoTimeout) {
+      let objEarned = 0;
+      let essayEarned = 0;
+      let objCorrectCount = 0;
+      let objWrongCount = 0;
+      let essayNeedReviewCount = 0;
+
+      const reviewContainer = document.getElementById("reviewContainer");
+      reviewContainer.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+
+      QUESTIONS.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        if (q.type !== "uraian") {
+          const res = evaluateObjectiveQuestion(q);
+          objEarned += res.earned;
+          if (res.correct) objCorrectCount++;
+          else objWrongCount++;
+
+          let userText = "<em style='color:var(--text-muted)'>Tidak dijawab</em>";
+          let keyText = "";
+
+          if (q.type === "pg") {
+            if (typeof state.answers[q.id] === "number") {
+              userText = `${letters[state.answers[q.id]]}. ${q.options[state.answers[q.id]]}`;
+            }
+            keyText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+          } else if (q.type === "bs") {
+            if (typeof state.answers[q.id] === "boolean") {
+              userText = state.answers[q.id] ? "Benar" : "Salah";
+            }
+            keyText = q.answer ? "Benar" : "Salah";
+          } else if (q.type === "jodohkan") {
+            if (state.answers[q.id]) {
+              const foundU = q.matchingOptions.find((o) => o.key === state.answers[q.id]);
+              userText = foundU ? `${foundU.key}. ${foundU.text}` : state.answers[q.id];
+            }
+            const foundK = q.matchingOptions.find((o) => o.key === q.answer);
+            keyText = foundK ? `${foundK.key}. ${foundK.text}` : q.answer;
+          } else if (q.type === "pgk") {
+            const arr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+            if (arr.length > 0) {
+              userText = arr.map((i) => `${letters[i]}. ${q.options[i]}`).join("; ");
+            }
+            keyText = q.answers.map((i) => `${letters[i]}. ${q.options[i]}`).join("; ");
+          } else if (q.type === "isian") {
+            if (state.answers[q.id] && state.answers[q.id].trim()) {
+              userText = state.answers[q.id].trim();
+            }
+            keyText = q.displayAnswer;
+          }
+
+          card.innerHTML = `
+            <div class="review-head">
+              <strong>No. ${q.id} • ${q.typeLabel}</strong>
+              <span class="status-badge ${res.correct ? "status-correct" : "status-wrong"}">
+                ${res.correct ? `✔ Benar (+${res.earned} poin)` : `✖ Kurang Tepat (0 / ${q.points} poin)`}
+              </span>
+            </div>
+            <div style="margin-bottom: 8px; font-size: 0.94rem;">${q.text.replace(/\n/g, "<br>")}</div>
+            <div style="font-size: 0.9rem; margin-bottom: 4px;"><strong>Jawaban Siswa:</strong> ${userText}</div>
+            <div style="font-size: 0.9rem; color: var(--success); margin-bottom: 6px;"><strong>Kunci Jawaban:</strong> ${keyText}</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);"><strong>Pembahasan:</strong> ${q.explanation}</div>
+          `;
+        } else {
+          const evalObj = evaluateEssayRubric(q, state.answers[q.id]);
+          essayEarned += evalObj.score;
+          if (evalObj.needsReview) essayNeedReviewCount++;
+
+          const userEssay = state.answers[q.id] && state.answers[q.id].trim()
+            ? state.answers[q.id].trim().replace(/\n/g, "<br>")
+            : "<em style='color:var(--text-muted)'>Tidak dijawab</em>";
+
+          const badgeClass = evalObj.needsReview ? "status-review" : (evalObj.score >= 3 ? "status-correct" : "status-wrong");
+          const badgeLabel = evalObj.needsReview
+            ? `⚠ Perlu ditinjau guru • Skor Otomatis: ${evalObj.score} / 4 poin`
+            : `✔ Terkoreksi Otomatis • Skor: ${evalObj.score} / 4 poin`;
+
+          const criteriaHtml = evalObj.criteriaStatus && evalObj.criteriaStatus.length > 0
+            ? `<ul class="criteria-list">
+                ${evalObj.criteriaStatus.map((cs) => `
+                  <li>
+                    <span style="font-weight:800; color:${cs.met ? "var(--success)" : "var(--danger)"};">${cs.met ? "✔" : "✖"}</span>
+                    <span>${cs.label}</span>
+                  </li>
+                `).join("")}
+              </ul>`
+            : "";
+
+          card.innerHTML = `
+            <div class="review-head">
+              <strong>No. ${q.id} • ${q.typeLabel}</strong>
+              <span class="status-badge ${badgeClass}">${badgeLabel}</span>
+            </div>
+            <div style="margin-bottom: 8px; font-size: 0.94rem;">${q.text.replace(/\n/g, "<br>")}</div>
+            <div style="font-size: 0.9rem; margin-bottom: 6px; padding: 10px; background: var(--bg-subtle); border-radius: 8px;">
+              <strong>Jawaban Siswa:</strong><br>${userEssay}
+            </div>
+            <div style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 4px;">
+              <strong>Hasil Analisis Otomatis:</strong> ${evalObj.reason}
+            </div>
+            ${criteriaHtml}
+            <div class="rubric-box">
+              <strong>Poin Penting Kunci Jawaban:</strong>
+              <ul style="padding-left: 18px; margin: 4px 0 8px;">
+                ${q.keyPoints.map((kp) => `<li>${kp}</li>`).join("")}
+              </ul>
+              <strong>Rubrik Penskoran (0–4):</strong>
+              <ul style="padding-left: 18px; margin-top: 4px;">
+                ${q.rubric.map((r) => `<li>${r}</li>`).join("")}
+              </ul>
+              <div class="teacher-score-bar no-print">
+                <span style="font-weight: 700; font-size: 0.82rem;">Koreksi / Sesuaikan Skor Guru:</span>
+                ${[0, 1, 2, 3, 4].map((sc) => `
+                  <button type="button" class="t-score-btn ${evalObj.score === sc ? "active" : ""}" data-qid="${q.id}" data-score="${sc}">
+                    Skor ${sc}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        reviewContainer.appendChild(card);
+      });
+
+      // Event listener tombol penyesuaian skor guru untuk uraian
+      document.querySelectorAll(".t-score-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.getAttribute("data-qid"));
+          const sc = Number(btn.getAttribute("data-score"));
+          state.teacherEssayOverrides[qid] = sc;
+          saveState();
+          renderResults(false);
+        });
+      });
+
+      const totalScore = +(objEarned + essayEarned).toFixed(1);
+      document.getElementById("resStudentName").textContent = `${state.studentName} — Kelas ${state.studentClass}`;
+      document.getElementById("resStudentMeta").textContent =
+        (isAutoTimeout ? "Waktu ujian habis (dikoreksi otomatis) • " : "Seluruh 50 soal terkoreksi otomatis • ") +
+        `Pindah tab tercatat: ${state.tabSwitchCount} kali`;
+      document.getElementById("resTotalScore").textContent = totalScore;
+      document.getElementById("resObjScore").textContent = `${+objEarned.toFixed(1)} / 80`;
+      document.getElementById("resEssayScore").textContent = `${essayEarned} / 20`;
+      document.getElementById("resCorrectWrong").textContent = `${objCorrectCount} Benar • ${objWrongCount} Salah`;
+
+      const statusEl = document.getElementById("resGradingStatus");
+      if (essayNeedReviewCount > 0) {
+        statusEl.style.color = "var(--warning)";
+        statusEl.textContent = `Terkoreksi (${essayNeedReviewCount} uraian perlu tinjauan)`;
+      } else {
+        statusEl.style.color = "var(--success)";
+        statusEl.textContent = "50/50 Terkoreksi Otomatis";
+      }
+    }
+
+    document.getElementById("btnResetExam").addEventListener("click", () => {
+      if (confirm("Hapus sesi ujian saat ini dan mulai ujian baru dari awal?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    });
+
+    // =========================================================================
+    // BOOTSTRAP SAAT HALAMAN DIMUAT
+    // =========================================================================
+    loadSavedState();
+    applyThemeAndFont();
+    if (state.started && !state.submitted) {
+      enterExamMode();
+    } else if (state.submitted) {
+      finalizeExam(false);
+    }
+  </script>
+</body>
+</html>
